@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>روزبلا - محل الورد</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, 'Arial', 'Times New Roman';
+            background: linear-gradient(135deg, #fce7f3 0%, #f9a8d4 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            overflow: hidden;
+        }
+
+        /* ==================== Login & Register Page ==================== */
+        .auth-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100vh;
+            overflow-y: auto;
+            animation: fadeIn 0.5s ease;
+            padding: 20px 0;
+        }
+
+        .auth-container.active {
+            display: flex;
+        }
+
+        .auth-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-card::before {
+            content: '🌹';
+            position: absolute;
+            font-size: 100px;
+            opacity: 0.05;
+            top: -20px;
+            right: -20px;
+            transform: rotate(-15deg);
+        }
+
+        .auth-card::after {
+            content: '🌹';
+            position: absolute;
+            font-size: 100px;
+            opacity: 0.05;
+            bottom: -20px;
+            left: -20px;
+            transform: rotate(15deg);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .store-logo {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .store-name {
+            font-size: 32px;
+            font-weight: bold;
+            color: #e91e63;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .store-subtitle {
+            font-size: 14px;
+            color: #888;
+            font-style: italic;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input[type="email"],
+        input[type="password"],
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #f0f0f0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: #f9f9f9;
+        }
+
+        input[type="email"]:focus,
+        input[type="password"]:focus,
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #e91e63;
+            background: white;
+            box-shadow: 0 0 10px rgba(233, 30, 99, 0.2);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(233, 30, 99, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #e91e63;
+            border: 2px solid #e91e63;
+            margin-top: 15px;
+        }
+
+        .btn-secondary:hover {
+            background: #ffe0ee;
+        }
+
+        .toggle-text {
+            text-align: center;
+            margin-top: 20px;
+            color: #888;
+            font-size: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .toggle-text a {
+            color: #e91e63;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .toggle-text a:hover {
+            text-decoration: underline;
+        }
+
+        /* ==================== Calendar Page ==================== */
+        .calendar-container {
+            display: none;
+            width: 100%;
+            height: 100vh;
+            max-height: 100vh;
+            padding: 15px;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .calendar-container.active {
+            display: flex;
+        }
+
+        .header-bar {
+            width: 100%;
+            background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 6px 20px rgba(233, 30, 99, 0.3);
+            flex-wrap: wrap;
+            gap: 10px;
+            max-width: 1200px;
+            flex-shrink: 0;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-logo {
+            font-size: 28px;
+        }
+
+        .header-text h1 {
+            font-size: 20px;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-text p {
+            font-size: 11px;
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .logout-btn {
+            padding: 10px 20px;
+            background: white;
+            color: #e91e63;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .calendar-wrapper {
+            width: 100%;
+            max-width: 1200px;
+            position: relative;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        /* Flower Decorations */
+        .flower-decoration {
+            position: absolute;
+            font-size: 50px;
+            opacity: 0.15;
+            pointer-events: none;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .flower-top-left {
+            top: 20px;
+            right: 20px;
+            animation-delay: 0s;
+        }
+
+        .flower-top-right {
+            top: 20px;
+            left: 20px;
+            animation-delay: 1s;
+            transform: scaleX(-1);
+        }
+
+        .flower-bottom-left {
+            bottom: 20px;
+            right: 20px;
+            animation-delay: 2s;
+        }
+
+        .flower-bottom-right {
+            bottom: 20px;
+            left: 20px;
+            animation-delay: 1.5s;
+            transform: scaleX(-1);
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Calendar Grid */
+        .calendar-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            background: white;
+            padding: 10px 16px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+            flex-shrink: 0;
+        }
+
+        .month-year-selector {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .selector {
+            padding: 7px 16px;
+            border: 2px solid #e91e63;
+            border-radius: 8px;
+            background: white;
+            color: #e91e63;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 130px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .selector:hover {
+            background: #ffe0ee;
+        }
+
+        .month-year-display {
+            font-size: 20px;
+            font-weight: bold;
+            color: #e91e63;
+            min-width: 200px;
+            text-align: center;
+        }
+
+        /* Calendar Grid Lines Design */
+        .calendar-grid-container {
+            position: relative;
+            background: white;
+            padding: 16px;
+            border-radius: 14px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            grid-auto-rows: 1fr;
+            gap: 4px;
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .day-header {
+            text-align: center;
+            font-weight: bold;
+            color: #e91e63;
+            padding: 6px 2px;
+            font-size: 13px;
+            border-bottom: 2px solid #e91e63;
+        }
+
+        .day-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1.5px solid #fdd;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #fff5f8 0%, #fff 100%);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 14px;
+            color: #333;
+            position: relative;
+            min-height: 0;
+        }
+
+        .day-cell:hover {
+            background: linear-gradient(135deg, #ffe0ee 0%, #fff 100%);
+            border-color: #e91e63;
+            transform: scale(1.08);
+            box-shadow: 0 8px 20px rgba(233, 30, 99, 0.2);
+        }
+
+        .day-cell.today {
+            background: linear-gradient(135deg, #e91e63 0%, #ec407a 100%);
+            color: white;
+            border-color: #e91e63;
+            box-shadow: 0 5px 20px rgba(233, 30, 99, 0.4);
+        }
+
+        .day-cell.other-month {
+            opacity: 0.3;
+            cursor: default;
+        }
+
+        .day-cell.other-month:hover {
+            background: linear-gradient(135deg, #fff5f8 0%, #fff 100%);
+            border-color: #fdd;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .day-cell::before {
+            content: '🌹';
+            position: absolute;
+            font-size: 8px;
+            top: 2px;
+            right: 2px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .day-cell:hover::before {
+            opacity: 0.6;
+        }
+
+        .day-cell.has-booking::after {
+            content: '★';
+            position: absolute;
+            font-size: 16px;
+            color: #e91e63;
+            top: -5px;
+            left: -5px;
+        }
+
+        /* ==================== Modal Styles ==================== */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 15px;
+        }
+
+        .modal-header h2 {
+            color: #e91e63;
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: #e91e63;
+        }
+
+        .modal-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .modal-tab {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #999;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .modal-tab.active {
+            color: #e91e63;
+            border-bottom-color: #e91e63;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .booking-form-group {
+            margin-bottom: 15px;
+        }
+
+        .booking-form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .booking-form-group input,
+        .booking-form-group textarea,
+        .booking-form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #f0f0f0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: 'Arial', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .booking-form-group input:focus,
+        .booking-form-group textarea:focus,
+        .booking-form-group select:focus {
+            outline: none;
+            border-color: #e91e63;
+            box-shadow: 0 0 10px rgba(233, 30, 99, 0.2);
+        }
+
+        .booking-form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .btn-save {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(233, 30, 99, 0.3);
+        }
+
+        .btn-cancel {
+            padding: 12px 25px;
+            background: #f0f0f0;
+            color: #333;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cancel:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-delete {
+            padding: 10px 20px;
+            background: #f44336;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .btn-delete:hover {
+            background: #d32f2f;
+        }
+
+        /* Booking Card Display */
+        .booking-card {
+            background: linear-gradient(135deg, #ffe0ee 0%, #fff5f8 100%);
+            border: 2px solid #e91e63;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .booking-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+
+        .booking-card-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #e91e63;
+        }
+
+        .booking-card-date {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .booking-card-content {
+            color: #333;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .booking-card-content p {
+            margin-bottom: 10px;
+        }
+
+        .booking-card-label {
+            font-weight: 600;
+            color: #e91e63;
+        }
+
+        .no-bookings {
+            text-align: center;
+            color: #999;
+            padding: 30px;
+            font-size: 16px;
+        }
+
+        /* Grid Lines Background */
+        .grid-lines-vertical {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            opacity: 0.05;
+        }
+
+        .grid-lines-vertical line {
+            stroke: #333;
+            stroke-width: 1;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .auth-card {
+                padding: 30px 20px;
+            }
+
+            .store-name {
+                font-size: 24px;
+            }
+
+            .store-logo {
+                font-size: 35px;
+            }
+
+            .header-bar {
+                flex-direction: column;
+                text-align: center;
+                padding: 15px;
+                gap: 10px;
+            }
+
+            .header-left {
+                width: 100%;
+                justify-content: center;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .header-text h1 {
+                font-size: 22px;
+            }
+
+            .calendar-grid {
+                gap: 8px;
+                grid-template-columns: repeat(7, 1fr);
+            }
+
+            .calendar-grid-container {
+                padding: 15px;
+            }
+
+            .month-year-display {
+                font-size: 18px;
+                min-width: auto;
+                flex: 1;
+            }
+
+            .month-year-selector {
+                width: 100%;
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .selector {
+                width: auto;
+                min-width: auto;
+                padding: 8px 15px;
+                font-size: 14px;
+            }
+            
+            .selector .btn-text {
+                display: none;
+            }
+
+            .day-header {
+                font-size: 14px;
+                padding: 8px 0;
+            }
+
+            .day-cell {
+                font-size: 14px;
+                min-height: 0;
+            }
+
+            .flower-decoration {
+                display: none;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 20px;
+                max-height: 85vh;
+            }
+
+            .modal-tabs {
+                display: flex;
+                flex-direction: row;
+                gap: 5px;
+            }
+
+            .modal-tab {
+                flex: 1;
+                text-align: center;
+                padding: 8px 12px;
+                font-size: 13px;
+            }
+
+            .booking-card {
+                padding: 15px;
+            }
+
+            .booking-card-title {
+                font-size: 16px;
+            }
+
+            .booking-card-content {
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .auth-card {
+                padding: 20px;
+                max-width: 100%;
+            }
+
+            .store-name {
+                font-size: 20px;
+            }
+
+            .store-logo {
+                font-size: 30px;
+            }
+
+            .calendar-grid {
+                gap: 4px;
+                grid-template-columns: repeat(7, 1fr);
+            }
+
+            .day-cell {
+                font-size: 12px;
+                border: 1px solid #fdd;
+                min-height: 0;
+                padding: 2px;
+            }
+
+            .calendar-grid-container {
+                padding: 8px;
+            }
+
+            .header-bar {
+                padding: 10px;
+                margin-bottom: 15px;
+                gap: 8px;
+            }
+
+            .header-text h1 {
+                font-size: 16px;
+                margin-bottom: 2px;
+            }
+
+            .header-text p {
+                font-size: 11px;
+            }
+
+            .header-left {
+                gap: 8px;
+            }
+
+            .header-logo {
+                font-size: 30px;
+            }
+
+            .logout-btn {
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+
+            .modal-content {
+                width: 98%;
+                padding: 15px;
+                max-height: 90vh;
+            }
+
+            .modal-header h2 {
+                font-size: 18px;
+            }
+
+            .month-year-display {
+                font-size: 15px;
+            }
+
+            .selector {
+                padding: 6px 10px;
+                font-size: 12px;
+            }
+
+            .day-header {
+                font-size: 11px;
+                padding: 5px 0;
+            }
+
+            .booking-card {
+                padding: 12px;
+            }
+
+            .booking-card-title {
+                font-size: 15px;
+            }
+
+            .booking-card-content {
+                font-size: 12px;
+            }
+
+            .booking-form-group input,
+            .booking-form-group textarea,
+            .booking-form-group select {
+                font-size: 14px;
+                padding: 10px;
+            }
+
+            .modal-buttons {
+                flex-direction: column-reverse;
+                gap: 8px;
+            }
+
+            .btn-save,
+            .btn-cancel,
+            .btn-delete {
+                width: 100%;
+                padding: 10px;
+                font-size: 13px;
+                margin: 0;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .day-cell {
+                font-size: 10px;
+                border: 1px solid #fdd;
+            }
+
+            .store-name {
+                font-size: 18px;
+            }
+
+            .store-logo {
+                font-size: 25px;
+            }
+
+            .auth-card {
+                padding: 15px;
+            }
+
+            .modal-header h2 {
+                font-size: 16px;
+            }
+
+            .day-header {
+                font-size: 10px;
+                padding: 4px 0;
+            }
+            
+            .month-year-display {
+                font-size: 13px;
+            }
+            
+            .selector {
+                padding: 4px 8px;
+                font-size: 11px;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4caf50;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ==================== Authentication Section ==================== -->
+    <div class="auth-container active" id="authContainer">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="store-logo">🌹</div>
+                <div class="store-name">روزبلا</div>
+                <div class="store-subtitle">محل الورد الفاخر</div>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" style="display: block;">
+                <h2 style="text-align: center; color: #e91e63; margin-bottom: 20px; font-size: 20px;">تسجيل الدخول</h2>
+                <div class="form-group">
+                    <label for="loginEmail">البريد الإلكتروني</label>
+                    <input type="email" id="loginEmail" required placeholder="أدخل بريدك الإلكتروني">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">كلمة المرور</label>
+                    <input type="password" id="loginPassword" required placeholder="أدخل كلمة المرور">
+                </div>
+                <button type="submit" class="btn btn-primary">دخول</button>
+                <div class="toggle-text">
+                    ليس لديك حساب؟ <a onclick="toggleForm()">إنشاء حساب</a>
+                </div>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" style="display: none;">
+                <h2 style="text-align: center; color: #e91e63; margin-bottom: 20px; font-size: 20px;">إنشاء حساب جديد</h2>
+                <div class="form-group">
+                    <label for="registerName">الاسم الكامل</label>
+                    <input type="text" id="registerName" required placeholder="أدخل اسمك الكامل">
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">البريد الإلكتروني</label>
+                    <input type="email" id="registerEmail" required placeholder="أدخل بريدك الإلكتروني">
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">كلمة المرور</label>
+                    <input type="password" id="registerPassword" required placeholder="أدخل كلمة المرور">
+                </div>
+                <div class="form-group">
+                    <label for="registerConfirm">تأكيد كلمة المرور</label>
+                    <input type="password" id="registerConfirm" required placeholder="أعد كتابة كلمة المرور">
+                </div>
+                <button type="submit" class="btn btn-primary">إنشاء حساب</button>
+                <div class="toggle-text">
+                    لديك حساب بالفعل؟ <a onclick="toggleForm()">تسجيل الدخول</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== Calendar Section ==================== -->
+    <div class="calendar-container" id="calendarContainer">
+        <!-- Header Bar -->
+        <div class="header-bar">
+            <div class="header-left">
+                <div class="header-logo">🌹</div>
+                <div class="header-text">
+                    <h1>روزبلا</h1>
+                    <p>محل الورد الفاخر - حدد موعدك</p>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="logout()">تسجيل الخروج</button>
+        </div>
+
+        <!-- Calendar Section -->
+        <div class="calendar-wrapper">
+            <div class="flower-decoration flower-top-left">🌹</div>
+            <div class="flower-decoration flower-top-right">🌷</div>
+            <div class="flower-decoration flower-bottom-left">🌺</div>
+            <div class="flower-decoration flower-bottom-right">🌸</div>
+
+            <!-- Calendar Header -->
+            <div class="calendar-header">
+                <div class="month-year-selector">
+                    <button class="selector" onclick="previousMonth()"><span class="btn-text">الشهر السابق </span>◀</button>
+                    <div class="month-year-display" id="monthYearDisplay">يناير 2025</div>
+                    <button class="selector" onclick="nextMonth()">▶<span class="btn-text"> الشهر التالي</span></button>
+                </div>
+            </div>
+
+            <!-- Calendar Grid -->
+            <div class="calendar-grid-container">
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Calendar will be generated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage"></div>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>إدارة الحجز</h2>
+                <button class="close-modal" onclick="closeBookingModal()">×</button>
+            </div>
+
+            <div class="modal-tabs">
+                <button class="modal-tab active" onclick="switchTab('addBooking')">إضافة حجز جديد</button>
+                <button class="modal-tab" onclick="switchTab('viewBookings')">عرض الحجوزات</button>
+            </div>
+
+            <!-- Add Booking Tab -->
+            <div id="addBooking" class="tab-content active">
+                <form id="bookingForm" onsubmit="saveBooking(event)">
+                    <div class="booking-form-group">
+                        <label for="occasionName">اسم المناسبة</label>
+                        <input type="text" id="occasionName" required placeholder="مثال: حفل زفاف، عيد ميلاد، إلخ">
+                    </div>
+
+                    <div class="booking-form-group">
+                        <label for="serviceType">نوع الخدمة المطلوبة</label>
+                        <select id="serviceType" required>
+                            <option value="">اختر نوع الخدمة</option>
+                            <option value="ترتيبات زهور">ترتيبات زهور</option>
+                            <option value="باقات هدايا">باقات هدايا</option>
+                            <option value="ديكورات الحفلات">ديكورات الحفلات</option>
+                            <option value="ترتيبات المكاتب">ترتيبات المكاتب</option>
+                            <option value="خدمة توصيل">خدمة توصيل</option>
+                            <option value="أخرى">أخرى</option>
+                        </select>
+                    </div>
+
+                    <div class="booking-form-group">
+                        <label for="bookingAddress">العنوان بالضبط</label>
+                        <textarea id="bookingAddress" required placeholder="أدخل العنوان الكامل: الحي، الشارع، رقم المنزل/المكتب، المدينة"></textarea>
+                    </div>
+
+                    <div class="booking-form-group">
+                        <label for="clientPhone">رقم الهاتف</label>
+                        <input type="tel" id="clientPhone" required placeholder="أدخل رقم الهاتف">
+                    </div>
+
+                    <div class="booking-form-group">
+                        <label for="bookingNotes">ملاحظات إضافية</label>
+                        <textarea id="bookingNotes" placeholder="أي تفاصيل إضافية تود إضافتها..."></textarea>
+                    </div>
+
+                    <div class="modal-buttons">
+                        <button type="button" class="btn-cancel" onclick="closeBookingModal()">إلغاء</button>
+                        <button type="submit" class="btn-save">حفظ الحجز</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- View Bookings Tab -->
+            <div id="viewBookings" class="tab-content">
+                <div id="bookingsContainer">
+                    <!-- Bookings will be displayed here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== Local Storage Management ====================
+        const CURRENT_USER_KEY = 'rozabella_current_user';
+        const SELECTED_DATE_KEY = 'rozabella_selected_date';
+        
+        // Base API URL detection
+        // If opened as file://, point to localhost:3000
+        // If opened via a local development port (like Live Server, e.g. 5500), point to port 3000 on the same host/IP
+        // Otherwise (opened directly on port 3000, or in a production environment), use relative paths
+        let API_BASE = '';
+        if (window.location.protocol === 'file:') {
+            API_BASE = 'http://localhost:3000';
+        } else {
+            const hostname = window.location.hostname;
+            const port = window.location.port;
+            
+            // Check if we are running in a local setup (localhost, 127.0.0.1, or local IP like 192.168.x.x)
+            const isLocal = hostname === 'localhost' || 
+                            hostname === '127.0.0.1' || 
+                            hostname.startsWith('192.168.') || 
+                            hostname.startsWith('10.') || 
+                            hostname.startsWith('172.');
+            
+            if (isLocal && port && port !== '3000') {
+                API_BASE = `http://${hostname}:3000`;
+            } else {
+                API_BASE = '';
+            }
+        }
+
+        // Cache to store bookings locally once fetched
+        let cachedBookings = [];
+
+        // Fetch bookings from server
+        async function fetchBookingsFromServer() {
+            const currentUser = JSON.parse(localStorage.getItem(CURRENT_USER_KEY));
+            if (!currentUser) return;
+            try {
+                const response = await fetch(`${API_BASE}/api/bookings?userId=${currentUser.id}`);
+                const data = await response.json();
+                if (data.success) {
+                    cachedBookings = data.bookings;
+                }
+            } catch (error) {
+                console.error('Error fetching bookings:', error);
+            }
+        }
+
+        // ==================== Booking Modal Functions ====================
+        function openBookingModal(day) {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            const selectedDate = new Date(year, month, day);
+            
+            localStorage.setItem(SELECTED_DATE_KEY, JSON.stringify({
+                day: day,
+                month: month,
+                year: year,
+                dateString: selectedDate.toLocaleDateString('ar-EG')
+            }));
+
+            document.getElementById('bookingForm').reset();
+            loadBookingsForDate(day, month, year);
+            document.getElementById('bookingModal').classList.add('show');
+        }
+
+        function closeBookingModal() {
+            document.getElementById('bookingModal').classList.remove('show');
+            localStorage.removeItem(SELECTED_DATE_KEY);
+        }
+
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.modal-tab').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+
+            if (tabName === 'viewBookings') {
+                const selected = JSON.parse(localStorage.getItem(SELECTED_DATE_KEY));
+                if (selected) {
+                    loadBookingsForDate(selected.day, selected.month, selected.year);
+                }
+            }
+        }
+
+        async function saveBooking(event) {
+            event.preventDefault();
+
+            const selected = JSON.parse(localStorage.getItem(SELECTED_DATE_KEY));
+            const currentUser = JSON.parse(localStorage.getItem(CURRENT_USER_KEY));
+
+            const booking = {
+                userId: currentUser.id,
+                userName: currentUser.name,
+                day: selected.day,
+                month: selected.month,
+                year: selected.year,
+                dateString: selected.dateString,
+                occasionName: document.getElementById('occasionName').value,
+                serviceType: document.getElementById('serviceType').value,
+                address: document.getElementById('bookingAddress').value,
+                clientPhone: document.getElementById('clientPhone').value,
+                notes: document.getElementById('bookingNotes').value
+            };
+
+            try {
+                const response = await fetch(`${API_BASE}/api/bookings`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(booking)
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    showSuccessMessage('تم حفظ الحجز بنجاح! 🎉');
+                    document.getElementById('bookingForm').reset();
+                    cachedBookings.push(data.booking);
+                    loadBookingsForDate(selected.day, selected.month, selected.year);
+                    switchTab('viewBookings');
+                    generateCalendar();
+                } else {
+                    showSuccessMessage(data.message || 'فشل حفظ الحجز', 'error');
+                }
+            } catch (error) {
+                console.error('Error saving booking:', error);
+                showSuccessMessage('حدث خطأ أثناء الاتصال بالخادم', 'error');
+            }
+        }
+
+        function loadBookingsForDate(day, month, year) {
+            const currentUser = JSON.parse(localStorage.getItem(CURRENT_USER_KEY));
+            
+            const dateBookings = cachedBookings.filter(b => 
+                b.day === day && b.month === month && b.year === year && b.userId === currentUser.id
+            );
+
+            const container = document.getElementById('bookingsContainer');
+
+            if (dateBookings.length === 0) {
+                container.innerHTML = '<div class="no-bookings">لا توجد حجوزات في هذا التاريخ</div>';
+                return;
+            }
+
+            let html = '';
+            dateBookings.forEach(booking => {
+                html += `
+                    <div class="booking-card">
+                        <div class="booking-card-header">
+                            <div>
+                                <div class="booking-card-title">🎉 ${booking.occasionName}</div>
+                                <div class="booking-card-date">${booking.dateString}</div>
+                            </div>
+                        </div>
+                        <div class="booking-card-content">
+                            <p><span class="booking-card-label">نوع الخدمة:</span> ${booking.serviceType}</p>
+                            <p><span class="booking-card-label">العنوان:</span> ${booking.address}</p>
+                            <p><span class="booking-card-label">رقم الهاتف:</span> ${booking.clientPhone}</p>
+                            ${booking.notes ? `<p><span class="booking-card-label">ملاحظات:</span> ${booking.notes}</p>` : ''}
+                        </div>
+                        <button class="btn-delete" onclick="deleteBooking(${booking.id})">حذف الحجز</button>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        async function deleteBooking(bookingId) {
+            if (!confirm('هل أنت متأكد من حذف هذا الحجز؟')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/api/bookings/${bookingId}`, {
+                    method: 'DELETE'
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    showSuccessMessage('تم حذف الحجز بنجاح');
+                    cachedBookings = cachedBookings.filter(b => b.id !== bookingId);
+                    
+                    const selected = JSON.parse(localStorage.getItem(SELECTED_DATE_KEY));
+                    loadBookingsForDate(selected.day, selected.month, selected.year);
+                    generateCalendar();
+                } else {
+                    showSuccessMessage(data.message || 'فشل حذف الحجز', 'error');
+                }
+            } catch (error) {
+                console.error('Error deleting booking:', error);
+                showSuccessMessage('حدث خطأ أثناء الاتصال بالخادم', 'error');
+            }
+        }
+
+        function hasBooking(day, month, year) {
+            const currentUser = JSON.parse(localStorage.getItem(CURRENT_USER_KEY));
+            if (!currentUser) return false;
+            return cachedBookings.some(b => 
+                b.day === day && b.month === month && b.year === year && b.userId === currentUser.id
+            );
+        }
+
+        // ==================== User Authentication ====================
+        function toggleForm() {
+            document.getElementById('loginForm').style.display = 
+                document.getElementById('loginForm').style.display === 'none' ? 'block' : 'none';
+            document.getElementById('registerForm').style.display = 
+                document.getElementById('registerForm').style.display === 'none' ? 'block' : 'none';
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            try {
+                const response = await fetch(`${API_BASE}/api/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await response.json();
+
+                if (data.success) {
+                    localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(data.user));
+                    showSuccessMessage('مرحباً ' + data.user.name);
+                    await switchToCalendar();
+                    document.getElementById('loginForm').reset();
+                } else {
+                    showSuccessMessage(data.message || 'البريد الإلكتروني أو كلمة المرور غير صحيحة', 'error');
+                }
+            } catch (error) {
+                console.error('Error logging in:', error);
+                showSuccessMessage('حدث خطأ أثناء الاتصال بالخادم', 'error');
+            }
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const name = document.getElementById('registerName').value.trim();
+            const email = document.getElementById('registerEmail').value.trim();
+            const password = document.getElementById('registerPassword').value;
+            const confirm = document.getElementById('registerConfirm').value;
+
+            if (password !== confirm) {
+                showSuccessMessage('كلمات المرور غير متطابقة', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/api/auth/register`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ name, email, password })
+                });
+                const data = await response.json();
+
+                if (data.success) {
+                    localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(data.user));
+                    showSuccessMessage('تم إنشاء الحساب بنجاح! مرحباً ' + name);
+                    await switchToCalendar();
+                    document.getElementById('registerForm').reset();
+                } else {
+                    showSuccessMessage(data.message || 'فشل إنشاء الحساب', 'error');
+                }
+            } catch (error) {
+                console.error('Error registering:', error);
+                showSuccessMessage('حدث خطأ أثناء الاتصال بالخادم', 'error');
+            }
+        });
+
+        async function switchToCalendar() {
+            document.getElementById('authContainer').classList.remove('active');
+            document.getElementById('calendarContainer').classList.add('active');
+            await fetchBookingsFromServer();
+            generateCalendar();
+        }
+
+        function logout() {
+            localStorage.removeItem(CURRENT_USER_KEY);
+            cachedBookings = [];
+            document.getElementById('authContainer').classList.add('active');
+            document.getElementById('calendarContainer').classList.remove('active');
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('registerForm').style.display = 'none';
+            document.getElementById('loginForm').reset();
+            showSuccessMessage('تم تسجيل الخروج بنجاح');
+        }
+
+        function showSuccessMessage(message, type = 'success') {
+            const msg = document.getElementById('successMessage');
+            msg.textContent = message;
+            msg.style.background = type === 'error' ? '#f44336' : '#4caf50';
+            msg.classList.add('show');
+            setTimeout(() => msg.classList.remove('show'), 3000);
+        }
+
+        // ==================== Calendar Functionality ====================
+        let currentDate = new Date();
+
+        const monthNames = [
+            'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+            'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+        ];
+
+        const dayNames = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+
+        function generateCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            const today = new Date();
+
+            // Update display
+            document.getElementById('monthYearDisplay').textContent = 
+                monthNames[month] + ' ' + year;
+
+            // Get first day and number of days
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const daysInPrevMonth = new Date(year, month, 0).getDate();
+
+            let html = '';
+
+            // Day headers
+            dayNames.forEach(day => {
+                html += `<div class="day-header">${day}</div>`;
+            });
+
+            // Previous month days
+            for (let i = firstDay - 1; i >= 0; i--) {
+                const day = daysInPrevMonth - i;
+                html += `<div class="day-cell other-month">${day}</div>`;
+            }
+
+            // Current month days
+            for (let day = 1; day <= daysInMonth; day++) {
+                const isToday = day === today.getDate() && 
+                               month === today.getMonth() && 
+                               year === today.getFullYear();
+                
+                const hasBook = hasBooking(day, month, year);
+                let classList = 'day-cell';
+                if (isToday) classList += ' today';
+                if (hasBook) classList += ' has-booking';
+                
+                html += `<div class="${classList}" onclick="selectDate(${day})">${day}</div>`;
+            }
+
+            // Next month days
+            const remainingDays = 42 - (firstDay + daysInMonth);
+            for (let day = 1; day <= remainingDays; day++) {
+                html += `<div class="day-cell other-month">${day}</div>`;
+            }
+
+            document.getElementById('calendarGrid').innerHTML = html;
+        }
+
+        function previousMonth() {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            generateCalendar();
+        }
+
+        function nextMonth() {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            generateCalendar();
+        }
+
+        function selectDate(day) {
+            openBookingModal(day);
+        }
+
+        // Check if user is logged in on page load
+        window.addEventListener('load', async function() {
+            const currentUser = localStorage.getItem(CURRENT_USER_KEY);
+            if (currentUser) {
+                await switchToCalendar();
+            }
+        });
+    </script>
+</body>
+</html>

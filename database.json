@@ -1,0 +1,33 @@
+{
+  "users": [
+    {
+      "id": 1781748954976,
+      "name": "مريم وسيم",
+      "email": "maryamwassem71@gmail.com",
+      "password": "1212"
+    },
+    {
+      "id": 1781789607329,
+      "name": "نسيب",
+      "email": "nasseb@gmail.com",
+      "password": "12"
+    }
+  ],
+  "bookings": [
+    {
+      "id": 1781749005582,
+      "userId": 1781748954976,
+      "userName": "مريم وسيم",
+      "day": 22,
+      "month": 5,
+      "year": 2026,
+      "dateString": "٢٢‏/٦‏/٢٠٢٦",
+      "occasionName": "مريم ",
+      "serviceType": "ترتيبات زهور",
+      "address": "بغداد",
+      "clientPhone": "07503254281",
+      "notes": "",
+      "createdAt": "١٨‏/٦‏/٢٠٢٦، ٥:١٦:٤٥ ص"
+    }
+  ]
+}
